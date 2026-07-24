@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor & Cia - Cardápio da Semana</title>
+  <link rel="icon" type="image/svg+xml" href="assets/imagens/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="assets/imagens/logo.png" alt="Logo" class="logo">
+      <div>
+        <h1 class="logo-text">Sabor & Cia</h1>
+        <p class="subtitle">Almoço semanal</p>
+      </div>
+    </div>
+    <div class="header-cart" onclick="abrirCarrinho()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Cardápio da Semana</h2>
+      <p>Escolha o dia, selecione seu prato e peça pelo Pix</p>
+    </section>
+
+    <section class="dias-semana">
+      <button class="dia-btn active" onclick="mudarDia(0)">Segunda</button>
+      <button class="dia-btn" onclick="mudarDia(1)">Terça</button>
+      <button class="dia-btn" onclick="mudarDia(2)">Quarta</button>
+      <button class="dia-btn" onclick="mudarDia(3)">Quinta</button>
+      <button class="dia-btn" onclick="mudarDia(4)">Sexta</button>
+    </section>
+
+    <section class="pratos-container" id="pratosContainer"></section>
+  </main>
+
+  <!-- Carrinho -->
+  <div class="carrinho-modal" id="carrinhoModal">
+    <div class="carrinho-content">
+      <div class="carrinho-header">
+        <h3><i class="fas fa-shopping-bag"></i> Seu Pedido</h3>
+        <button class="carrinho-close" onclick="fecharCarrinho()">&times;</button>
+      </div>
+      <div class="carrinho-items" id="carrinhoItems"></div>
+      <div class="carrinho-obs">
+        <label>Observações:</label>
+        <textarea id="obsPedido" placeholder="Ex: sem cebola, bem passado..."></textarea>
+      </div>
+      <div class="carrinho-endereco">
+        <label><i class="fas fa-map-marker-alt"></i> Endereço de entrega:</label>
+        <input type="text" id="enderecoPedido" placeholder="Rua, número, bairro...">
+      </div>
+      <div class="carrinho-total">
+        <span>Total:</span>
+        <span id="carrinhoTotal">R$ 0,00</span>
+      </div>
+      <div class="carrinho-footer">
+        <button class="btn-pix" onclick="finalizarPedido()">
+          <i class="fas fa-qrcode"></i> Pagar com Pix
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal QR Code Pix -->
+  <div class="pix-modal" id="pixModal">
+    <div class="pix-content">
+      <button class="pix-close" onclick="fecharPix()">&times;</button>
+      <h3><i class="fas fa-qrcode"></i> Pagamento via Pix</h3>
+      <div class="pix-info">
+        <p>Chave Pix: <strong>contato@saborcia.com.br</strong></p>
+        <p>Valor: <strong id="pixValor">R$ 0,00</strong></p>
+        <p class="pix-msg">Faça a transferência e clique em "Pagamento Aprovado" para enviar para produção</p>
+      </div>
+      <div class="pix-actions">
+        <button class="btn-aprovado" onclick="pagamentoAprovado()">
+          <i class="fas fa-check"></i> Pagamento Aprovado
+        </button>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+          <i class="fab fa-whatsapp"></i> Enviar Comprovante
+        </button>
+        <button class="btn-novo" onclick="novoPedido()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pedido Enviado -->
+  <div class="pedido-enviado" id="pedidoEnviado">
+    <div class="pedido-enviado-content">
+      <i class="fas fa-check-circle"></i>
+      <h3>Pedido Enviado para Produção!</h3>
+      <p>Pagamento aprovado. Imprima o comprovante para a cozinha.</p>
+      <button onclick="fecharPedidoEnviado()">OK</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-icons">
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+    </div>
+    <p>&copy; 2026 Sabor & Cia. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
